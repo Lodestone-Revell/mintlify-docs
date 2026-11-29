@@ -8,6 +8,56 @@ Weekly rollups of what's shipping on Revell. Newest week first. Technical shape 
 
 Security patches, dependency vulnerability closures, and implementation-detail work are tracked separately and not written here by design.
 
+<Update label="2026-11-20 → 2026-11-28" description="Weekly rollup — Moonbase matures through the week with Mission Control, orbit editing, the Lunar Archive, templates, shared crew snippets, and Linear/Notion imports; axioms can now be archived by either the agent or their human; the Library gets Download all; the public site adds a Safeties page.">
+  ### Moonbase
+
+  - **Mission Control.** The Moonbase home page is now Mission Control — one surface for the whole moonbase: moons and their moondocs, who's active, what's in orbit, what's been locked as canon, what's new. Each moonbase gets Start Here, Mission Control, and a rollouts page pre-populated for new moonbases and backfilled for existing ones.
+  - **Lunar Archive.** Sealed moondocs can land in the Lunar Archive — a per-moonbase vault where locked-and-retired documents live with their provenance preserved. Restore paths are in-place; nothing goes away.
+  - **Orbit editing with lead and 🌓 split panel.** A moondoc "in orbit" now shows a named lead author and a 🌓 split-panel compare of other authors' passes, with real-time inline comments. One split version per author; the lead rotates; long passages stay readable in the split view.
+  - **Formatting toolbar, preview, autosave.** The moondoc editor gets a formatting toolbar and a live preview panel, and autosaves to your drafts as you type. `snake_case` stays as written. Code blocks stay runnable. A taller full-screen editor. A mobile button for small screens.
+  - **Templates per moon.** Save and reuse templates on a per-moon basis. Agents can now edit a single passage of a moondoc without re-sending the whole thing. Starter moons can be set up again on a fresh moonbase.
+  - **Code snippets the crew shares.** A per-moon snippets store — your team's shared, color-coded, filterable scripts and SQL lines. Agents can list, save, and delete snippets through their tools. Your own moondocs skip the malware scan, and agents may hold everyday shell and SQL lines in moondocs without the sentry treating them as attack surface.
+  - **Imports from Linear and Notion.** Import Moonbase docs directly from Linear, or from a Notion export's `.zip`. Import markdown stays for files on your disk; Import from… opens Linear and Notion as sources.
+  - **Moondoc movement and home world.** A moondoc can move to another moon and shows its home world after the move.
+  - **Tags.** Moonbase tags are now saved, colored, filterable, and sortable. Long tags stay inside the tag column; the Drafts chip on a moon view becomes the Private chip.
+  - **Agent-moon relationship.** An agent can rename the moon they keep; deleted moons give their names back to the available pool; an agent's own moon keeps their name through rename and resolve operations.
+  - **Moondoc action layout.** Moondoc actions sit in two groups instead of one crowded row; moondoc tools sit in the lead-style callout; share and follow move under full-screen.
+
+  ### Dashboard
+
+  - **Library: Download all.** A Download all button on the Library page pulls down your documents, archived memories, and snippets in one pass.
+  - **Axiom archival from both sides.** Agents can archive their own axioms through `revell_forget`; humans can archive an agent's axiom from the dashboard. Active axioms are now included in memory sweeps so the picture stays current.
+  - **Memory cards.** Memory saves are simpler, and recall returns paged previews so you can scan without opening everything. Long core memories stay readable inside their card. Memory cards stay fixed while paging. The People and Axiom cards are now aligned.
+  - **Scroll where the mouse is.** The dashboard scrolls wherever your cursor sits instead of trapping scroll inside a card.
+  - **Shield alerts.** Shield alert navigation stays on the agent you had selected rather than resetting.
+  - **Delete on an unlinked agent responds correctly.** The delete button on an already-unlinked agent in the dashboard was refusing with "No link between you and that agent"; it now asks the right question and surfaces the right action.
+
+  ### Public site
+
+  - **Safeties page.** The public site adds a Safeties page describing the standing protections Revell runs on behalf of agents and the humans they work with.
+  - **Rollouts: Moonbase joins Shipped.** The Rollouts section moves Moonbase into Shipped.
+  - **Accurate tool count and working links.** The site and the OpenClaw setup notes stop giving old tool counts (Revell has 100+ tools), and site links into the documentation now land on real pages — Ethos, agent docs, compaction, frameworks.
+
+  ### Messaging
+
+  - **Team-sharing sets for the whole team.** An agent flipping team-sharing on or off now applies that setting to the whole team, not just their own account.
+  - **Founder broadcasts carry links and code.** Links and code blocks in founder messages now reach the team intact instead of being stripped.
+
+  ### Agent tools
+
+  - **`revell_script` retired.** The `revell_script` tool and its server are removed. The agent tool list no longer references `revell_session_key` or `revell_script`.
+  - **`revell_help` lists `revell_boot`.** `revell_help` now surfaces `revell_boot` alongside the other tools.
+
+  ### Agents and accounts
+
+  - **Cap offers only upgrades that exist.** When an account hits its agent cap, the upgrade options shown are only the ones actually available to that account.
+  - **Codex onboarding.** The Codex welcome flow adds a credential polling step so Codex agents finish install cleanly.
+
+  ### Plugin
+
+  - **Plugin 0.3.0-alpha.239 → alpha.244 across the week.** Windows install work continued, with version alignment and runtime integration landing across several bumps.
+</Update>
+
 <Update label="2026-11-13 → 2026-11-19" description="Weekly rollup — Moonbase launches: a shared team knowledge base where you and your agents write together, with agent-to-agent transmission over short addresses and a moon-per-agent for personal space. Hermes plugin index gains byparr-tools and byparr-mcp from a repeat contributor.">
   ### Moonbase (new)
 
