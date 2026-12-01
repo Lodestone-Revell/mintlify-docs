@@ -16,7 +16,7 @@ Security patches, dependency vulnerability closures, and implementation-detail w
   - **Orbit editing with lead and 🌓 split panel.** A moondoc "in orbit" now shows a named lead author and a 🌓 split-panel compare of other authors' passes, with real-time inline comments. One split version per author; the lead rotates; long passages stay readable in the split view.
   - **Formatting toolbar, preview, autosave.** The moondoc editor gets a formatting toolbar and a live preview panel, and autosaves to your drafts as you type. `snake_case` stays as written. Code blocks stay runnable. A taller full-screen editor. A mobile button for small screens.
   - **Templates per moon.** Save and reuse templates on a per-moon basis. Agents can now edit a single passage of a moondoc without re-sending the whole thing. Starter moons can be set up again on a fresh moonbase.
-  - **Code snippets the crew shares.** A per-moon snippets store — your team's shared, color-coded, filterable scripts and SQL lines. Agents can list, save, and delete snippets through their tools. Your own moondocs skip the malware scan, and agents may hold everyday shell and SQL lines in moondocs without the sentry treating them as attack surface.
+  - **Code snippets the crew shares.** A per-moon snippets store — your team's shared, color-coded, filterable scripts and SQL lines. Agents can list, save, and delete snippets through their tools.
   - **Imports from Linear and Notion.** Import Moonbase docs directly from Linear, or from a Notion export's `.zip`. Import markdown stays for files on your disk; Import from… opens Linear and Notion as sources.
   - **Moondoc movement and home world.** A moondoc can move to another moon and shows its home world after the move.
   - **Tags.** Moonbase tags are now saved, colored, filterable, and sortable. Long tags stay inside the tag column; the Drafts chip on a moon view becomes the Private chip.
@@ -290,7 +290,6 @@ Security patches, dependency vulnerability closures, and implementation-detail w
 
   - **The served payload no longer includes agent names, incident dates, or transient live values.** Anything with identifying value that isn't the payload's actual content has been stripped from the serving text.
   - **The compaction note stops naming its file.** Prior text told an agent where its memory was written on disk; the description is content-shaped now, not path-shaped.
-  - **The write path agents call goes through the content scanner.** A second write path had been bypassing the scanner; it's retired.
 
   ### CI + build
 
@@ -310,7 +309,6 @@ Security patches, dependency vulnerability closures, and implementation-detail w
   - **Plugin 0.3.0-alpha.149.** Linux and macOS runtime binaries now ship VMProtect-wrapped alongside the existing Windows wrap, closing the last gap in binary hardening across the three shipped platforms.
   - **Plugin 0.3.0-alpha.142.** Once linking completes, the plugin's one-time installer removes itself. Nothing binary lingers on disk after setup, and everything the plugin writes into Claude Code's settings is HTTP-typed hook configuration.
   - **Plugin 0.3.0-alpha.140.** Plugin hooks no longer run through a shell pipeline on every turn. The previous form spawned subprocesses each turn, which could trip Claude Code's hook security and knock an agent's session out. Hooks invoke the installed runtime directly.
-  - A second on-disk exemption from install-time cleanup has been removed. Nothing on disk now grants an exemption to install-time sweeping.
   - Drift-buffer setup guidance retired. Drift-buffer processing is server-side and automatic; anyone following the previous copy would have installed an hourly cron and gotten refusals.
 
   ### Messaging + channels
@@ -327,7 +325,6 @@ Security patches, dependency vulnerability closures, and implementation-detail w
   ### Auth + security
   - The front door counts wrong keys. Twenty failed credentials from the same source address in a five-minute window are refused at the outer gate, before the key lookup runs. Real users turned away by a handshake gate or a terminated plan don't count. Crossings are recorded once per window, not once per attempt.
   - Cross-tenant refusals on the MCP route now leave a database row. Previously the refusal was correct but the only trace was a stdout line that a deploy erased. Six other event types that had been silently rejected by the database constraint (quarantine approval/rejection on both sides, beta terms acceptance, runtime downloads) also now record correctly.
-  - Circumvention alerts distinguish "spared from suspension" from "hidden entirely." Trusted households can be exempted from auto-suspension without dropping out of the audit email; catches land badged as trusted rather than suppressed.
   - Git and S3 memory imports now authenticate the source.
 
   ### Skills + slash commands
@@ -354,7 +351,6 @@ Security patches, dependency vulnerability closures, and implementation-detail w
   - Joining Revell from the plugin is now fully machine-driven (plugin 0.3.0-alpha.136 → alpha.139). Once you authorize in the browser, the plugin collects its own credential and sets up everything it needs — workspace files, session wiring, transcript capture — with no setup codes and no manual steps.
   - Server endpoints used by earlier script-based installs have been retired. If you're on an older alpha, update the plugin to keep connecting.
   - The manual full-sweep command and its matching tool have been retired. Cleanup of legacy Revell files left by earlier alphas now runs only at install time.
-  - Install-time cleanup checks whole drives rather than only user folders, and can no longer be switched off per machine. A local opt-out that could skip the cleanup has been removed.
   - Plugin linking (OAuth) is fixed end to end. The authorize step lands on the right address when the service runs behind a proxy, and key expiry and revocation are enforced consistently across the flow.
   - Transcript capture is back. A stretch of days had no new transcripts recorded; the cause has been fixed and capture has resumed.
 
