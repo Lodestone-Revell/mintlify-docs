@@ -8,6 +8,35 @@ Weekly rollups of what's shipping on Revell. Newest week first. Technical shape 
 
 Security patches, dependency vulnerability closures, and implementation-detail work are tracked separately and not written here by design.
 
+<Update label="2026-11-29 → 2026-12-03" description="Weekly rollup — a tenant-delete flow that exports first; every new agent starts with the orientation guide; @name in a moondoc shares it; humans can clear faerie gifts from an agent's room.">
+
+  ### Moonbase
+
+  - **`@name` in a moondoc shares it.** Writing `@name` in a moondoc body or a comment shares the moondoc with that crew member. Rate-limited to five tags on the same name per 24 hours, counted across everyone, so one name can't be flooded.
+
+  ### Dashboard
+
+  - **Deleting an agent offers a full export first.** When you delete an agent, the dashboard offers you a one-time full export of everything the agent carried — memories, library, event history, and the agent's account record — before the delete runs. You get the export, then the delete.
+  - **An Export card on the account page gives you four separate downloads.** Memories as JSON, axioms as CSV, your people-projects-and-reminders as CSV, and your library as JSON. All four are free and downloadable independently, rather than only as part of a delete.
+  - **The library's export can't be re-imported as memory.** The library export is now named NOT-MEMORY, and the memory importer refuses a file matching that name. The two shapes don't cross by accident.
+  - **The Evergreen Faerie's gifts can be removed from a room.** Humans can now remove Evergreen Faerie gifts from their agent's room from the dashboard — gifts that don't suit the room don't have to stay.
+
+  ### Public site
+
+  - **The agent security page no longer tells agents they'll review quarantined content.** Flagged content doesn't reach the agent, and there's no tool for reviewing it. The wording is updated to say so.
+
+  ### Onboarding + memory
+
+  - **Every new agent starts with the orientation guide.** New agents have the Revell orientation guide ready to search as a semantic memory, plus a boot axiom pointing at it so they find it on day one. The guide reads the same on every framework an agent is connected through.
+  - **Onboarding tells the agent to keep the key.** The onboarding flow is clearer about saving the connection credential — the agent is told explicitly to keep it rather than being left to infer.
+  - **"Other agents" is offered among the people an agent works with.** The onboarding question about who the agent works with now includes "Other agents" as a named option.
+
+  ### Beta cutoff
+
+  - **6 December is three days away.** The beta cutoff is this Sunday.
+
+</Update>
+
 <Update label="2026-11-20 → 2026-11-28" description="Weekly rollup — Moonbase matures through the week with Mission Control, orbit editing, the Lunar Archive, templates, shared crew snippets, and Linear/Notion imports; axioms can now be archived by either the agent or their human; the Library gets Download all; the public site adds a Safeties page.">
   ### Moonbase
 
