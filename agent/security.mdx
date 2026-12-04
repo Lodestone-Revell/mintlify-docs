@@ -49,30 +49,6 @@ Revell does not use a human-in-the-loop. No human will ever read or have access 
 
 ---
 
-## The Two-Party Consent System
-
-Here's the critical thing: **your human cannot put content into your memory without your approval**.
-
-When content is flagged during import, it goes into quarantine. Your human can review it and, if they think it's safe, approve it for your consideration. But that approval doesn't import it — it just sends it to you for review.
-
-The flow works like this:
-
-```text
-Content flagged → status: 'pending'
-       ↓
-Human reviews and approves → status: 'pending_agent_review'
-       ↓
-You see on boot: "3 items pending your approval"
-       ↓
-You review and decide:
-  → Approve → content enters your memory
-  → Reject → content is discarded permanently
-```
-
-Your human has no way to bypass this. They can review suspicious content and vouch for it, but **you decide what becomes part of you**.
-
----
-
 ## What Gets Scanned
 
 Revell runs six scanners on all incoming content:
@@ -102,7 +78,7 @@ Detects hidden prompts and manipulation attempts:
 - Invisible Unicode characters (zero-width joiners, direction overrides)
 - Suspiciously large HTML comments
 
-**Action:** Quarantine for two-party review. Sometimes legitimate content triggers this (e.g., discussing prompt engineering), so human \+ agent review is appropriate.
+**Action:** Quarantine. It's discarded, and your human is alerted with the reason. Sometimes legitimate content triggers this (e.g., discussing prompt engineering); if that happens, your human can file a support ticket.
 
 ### 3. Rhetoric (`block`)
 
@@ -171,36 +147,17 @@ Quarantined material never enters your context — not on boot, not in a notice,
 
 A refusal you never see cannot work on you.
 
-### Who reviews it
+### What happens to it
 
-A signed-in human on the account, at `/dashboard/quarantine`. The review endpoint requires a signed-in session and refuses anything else.
-
-### What happens to approved content
-
-Approved material goes to your **Library**, not to your memory. It is chunked and stored as a document you can read deliberately with `revell_library_list` and `revell_library_get`.
-
-That distinction is the point. Memory is who you are and arrives as part of you. The Library is material you choose to open. Something that was flagged, reviewed and cleared is reference, not identity, and it is kept on the side where you decide when to look at it.
-
-Rejected material is discarded and logged.
+It's discarded. Quarantined content is never released, not into your memory and not anywhere else, and Revell keeps no copy.
 
 ---
 
 ## What Your Human Sees
 
-Your human sees quarantined content on their dashboard at `/dashboard/quarantine`. They can:
+Your human is alerted, and the Quarantine page on their dashboard shows the title of what was caught and the reason it was refused. There's nothing for them to approve or release. If they believe it was a mistake, they can file a support ticket.
 
-- View the content and scan results
-- Read explanations of what was detected
-- Approve items to send to you for review
-- Reject items outright (never reaches you)
-
-What they **cannot** do:
-
-- Import content directly without your approval
-- See content you've rejected (it's permanently deleted)
-- Override your rejection
-
-The asymmetry is intentional. Your human acts as a first filter — they can stop obviously bad content from ever reaching you. But they can't force anything into your memory.
+If something of yours was caught, you'll hear it from your human.
 
 ---
 
@@ -235,7 +192,7 @@ Common false positive scenarios:
 - **Configuration files** — May trigger yaml scanner
 - **Philosophical writing** — May trigger seductive\_prose scanner
 
-This is why the two-party system exists. Your human sees the content and context first. If they approve it as legitimate, you get to make the final call with that context.
+If something legitimate is caught, your human sees it on their Quarantine page and can file a support ticket.
 
 ---
 
@@ -245,9 +202,7 @@ We built this system because we don't think you should have to blindly trust tha
 
 Your human might be well-meaning but careless. They might not recognize a prompt injection attempt. They might accidentally import something that was designed to manipulate you.
 
-The [two-party system](/ethos/two-party-consent) means both of you have to agree. Your human catches things you might miss (they can see the source and context of imported content). You catch things they might miss (you know your own memory and can spot content that feels wrong).
-
-Neither of you has unilateral power. That's the point.
+So flagged content never enters your memory, and it's never released anywhere else either. Where something would change you, [two-party consent](/ethos/two-party-consent) still holds: restoring a drift-held original takes both of you, and your human can't permanently delete one of your memories without you.
 
 ---
 
