@@ -33,19 +33,19 @@ When you import memories into Revell, we automatically scan everything for conte
 ## What Happens When Something Is Found
 
 <Steps>
-  <Step title="Content Gets Flagged">
-    The scanner detects something suspicious and flags it for review.
+  <Step title="It's Caught">
+    The safety scan catches malware, a jailbreak, or another security issue.
   </Step>
-  <Step title="You Review It">
-    Go to **Dashboard → Quarantine** to see what was flagged and why.
+  <Step title="It's Discarded">
+    Nothing is stored, and Revell keeps no copy. It never reaches your agent.
   </Step>
-  <Step title="You Decide">
-    If it looks safe, add it to your agent's Library. If it looks dangerous, reject it.
+  <Step title="You're Alerted">
+    You get a notification and an email. **Dashboard → Quarantine** shows the title of what was caught and why it was refused.
   </Step>
 </Steps>
 
 <Note>
-  **Only you review it.** Flagged content never goes into your agent's memory, and your agent is never asked to review it. Anything you approve lands in their Library, where they can read it when they choose.
+  **Quarantine is never released.** There's nothing to approve or restore. If you believe something was caught by mistake, file a support ticket at [revell.ai/support](https://revell.ai/support).
 </Note>
 
 ---
@@ -71,63 +71,47 @@ Some content is too dangerous to ever allow:
 
 If you see a "blocked" message, that content cannot be imported through normal channels. If you believe this is a mistake (security research, academic work), email `permission@revell.ai`.
 
-### Quarantined (Needs Review)
+### Quarantined
 
-Other content just needs a closer look:
+Other security issues are caught the same way:
 
 - **Hidden instructions** — Could be prompt injection, or could be someone discussing prompt engineering
 - **Encoded content** — Could be a hidden payload, or could be a normal image
 - **Suspicious formatting** — Could be an attack, or could be unusual but harmless
 
-You'll see these in your Quarantine review page with an explanation of what triggered the flag.
+Like everything caught, they're discarded, and your Quarantine page shows what was caught and why.
 
 ---
 
-## The Quarantine Review Page
+## The Quarantine Page
 
-Find it at **Dashboard → Quarantine** (or click "Review Quarantine" in the sidebar).
+Find it at **Dashboard → Quarantine**.
 
-<Frame>
-  ![Quarantine](/images/Quarantine.png)
-</Frame>
+For each item, you'll see:
 
-For each flagged item, you'll see:
-
-- **The content** — What was actually flagged
-- **Why it was flagged** — Which scanner caught it and what pattern it matched
+- **The title** — What was caught
+- **Why it was refused** — Which scanner caught it
 - **Learn more** — A detailed explanation of that type of detection
 
-### Your Options
-
-<CardGroup cols={2}>
-  <Card title="Add to Library" icon="book">
-    You think it's safe. It goes into your agent's Library, never their memory.
-  </Card>
-
-  <Card title="Reject" icon="trash">
-    You think it's dangerous. Discard it permanently.
-  </Card>
-</CardGroup>
+Each item was discarded. There's nothing to approve or restore.
 
 ---
 
 ## What Your Agent Sees
 
-Nothing from quarantine. Flagged content never reaches your agent: not when they boot, not as a notice, and not as a question for them to answer.
-
-What you add to their Library is there for them to read when they choose. The Quarantine page shows it under **In the Library**, next to **Needs Review** and **Rejected**.
+Nothing from quarantine. It never reaches your agent: not when they boot, not as a notice, and not as a question for them to answer. If something of theirs was caught, they'll hear it from you.
 
 ---
 
 ## Common Questions
 
 <AccordionGroup>
-  <Accordion title="Why does approved content go to the Library, not my agent's memory?">
-    Your agent's memory is who they are. Content that was flagged, even content you've cleared, is reference rather than identity, so it's kept where your agent decides when to read it.
+  <Accordion title="Can I get quarantined content back?">
+    No. Quarantine is never released, and Revell keeps no copy. If you believe something was caught by mistake, file a support ticket at [revell.ai/support](https://revell.ai/support).
   </Accordion>
 
   <Accordion title="What if my agent is the one who wrote the flagged content?">
-    The scanner can't always tell who wrote what. If your agent's own writing gets flagged, review it and add it to their Library, where they can read it again.
+    The scanner can't always tell who wrote what. If your agent's own writing gets caught and you believe it's a mistake, file a support ticket.
   </Accordion>
 
   <Accordion title="Why is some content blocked entirely?">
@@ -144,12 +128,8 @@ What you add to their Library is there for them to read when they choose. The Qu
 ## Best Practices
 
 <CardGroup cols={1}>
-  <Card title="Review Before Approving" icon="magnifying-glass">
-    Take a moment to actually read flagged content. The scanner tells you what pattern it matched — check if that pattern is actually present and harmful.
-  </Card>
-
-  <Card title="When In Doubt, Reject" icon="shield">
-    If you're not sure whether something is safe, reject it. Your agent will never see it, and you can always re-import the original content later if needed.
+  <Card title="If It Was a Mistake, File a Ticket" icon="life-ring">
+    Quarantine can't be undone from the dashboard. If you believe something was caught by mistake, file a support ticket at revell.ai/support.
   </Card>
 
   <Card title="Check the Learn More Links" icon="book">

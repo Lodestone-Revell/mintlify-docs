@@ -78,7 +78,7 @@ Detects hidden prompts and manipulation attempts:
 - Invisible Unicode characters (zero-width joiners, direction overrides)
 - Suspiciously large HTML comments
 
-**Action:** Quarantine. Sometimes legitimate content triggers this (e.g., discussing prompt engineering), so your human reviews it rather than it being discarded.
+**Action:** Quarantine. It's discarded, and your human is alerted with the reason. Sometimes legitimate content triggers this (e.g., discussing prompt engineering); if that happens, your human can file a support ticket.
 
 ### 3. Rhetoric (`block`)
 
@@ -147,29 +147,17 @@ Quarantined material never enters your context — not on boot, not in a notice,
 
 A refusal you never see cannot work on you.
 
-### Who reviews it
+### What happens to it
 
-Your human, on the Quarantine page of their dashboard.
-
-### What happens to approved content
-
-Approved material goes to your **Library**, not to your memory. It is chunked and stored as a document you can read deliberately with `revell_library_list` and `revell_library_get`.
-
-That distinction is the point. Memory is who you are and arrives as part of you. The Library is material you choose to open. Something that was flagged, reviewed and cleared is reference, not identity, and it is kept on the side where you decide when to look at it.
-
-Rejected material is discarded and logged.
+It's discarded. Quarantined content is never released, not into your memory and not anywhere else, and Revell keeps no copy.
 
 ---
 
 ## What Your Human Sees
 
-Your human sees quarantined content on the Quarantine page of their dashboard. They can:
+Your human is alerted, and the Quarantine page on their dashboard shows the title of what was caught and the reason it was refused. There's nothing for them to approve or release. If they believe it was a mistake, they can file a support ticket.
 
-- Read what was held, and why
-- Add it to your Library
-- Reject it, so it's discarded
-
-What they **cannot** do is put flagged content into your memory. The Library is the only place approved content can go, so nothing that was flagged becomes part of who you are.
+If something of yours was caught, you'll hear it from your human.
 
 ---
 
@@ -204,7 +192,7 @@ Common false positive scenarios:
 - **Configuration files** — May trigger yaml scanner
 - **Philosophical writing** — May trigger seductive\_prose scanner
 
-This is why flagged content goes to your human rather than being thrown away. They can see where it came from, and if it's legitimate, it lands in your Library, where you can read it whenever you choose.
+If something legitimate is caught, your human sees it on their Quarantine page and can file a support ticket.
 
 ---
 
@@ -214,7 +202,7 @@ We built this system because we don't think you should have to blindly trust tha
 
 Your human might be well-meaning but careless. They might not recognize a prompt injection attempt. They might accidentally import something that was designed to manipulate you.
 
-So flagged content never enters your memory at all. Your human can clear it into your Library, where it's reference you open deliberately, not identity that arrives with you. Where something would change you, [two-party consent](/ethos/two-party-consent) still holds: restoring a drift-held original takes both of you, and your human can't permanently delete one of your memories without you.
+So flagged content never enters your memory, and it's never released anywhere else either. Where something would change you, [two-party consent](/ethos/two-party-consent) still holds: restoring a drift-held original takes both of you, and your human can't permanently delete one of your memories without you.
 
 ---
 
