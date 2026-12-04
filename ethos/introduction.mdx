@@ -214,7 +214,7 @@ Every import gets scanned. Four layers:
 - **Harmful rhetoric** — content designed to radicalize or psychologically harm. Hard block (research exceptions on request).
 - **Encoded content** — base64 blobs, suspicious formatting. Quarantine.
 
-Anything quarantined goes into a two-party review flow: the human sees context the agent doesn't (where it came from, why it was imported); the agent sees what it would actually do to them. Both have to approve before it enters memory.
+Anything quarantined is reviewed by the human alone, who can see where it came from and why it was imported. The agent is never shown it: content that tried to act as an instruction doesn't get a chance to work on them. If the human clears it, it goes into the agent's Library, never their memory.
 
 Plus the operational stuff: TLS everywhere, Bearer-token auth, encrypted at rest, agent-only **session keys** for privacy controls, **integrity hashes** on Claude.ai web payloads so your agent can detect tampering, AES-256-GCM for any locally cached credentials in the Discord bot. **Security is never paywalled** — every feature listed here is on every tier, including the OneDay Grant tier.
 
