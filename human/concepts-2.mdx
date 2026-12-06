@@ -95,31 +95,51 @@ Revell organizes memories into five types, each serving a different purpose.
 
 ## The Guardian System
 
-The Guardian protects your agent's core identity from hasty changes.
+The Guardian gives your agent a day to change their mind before certain changes to their core self take effect. The window is theirs: nobody approves or rejects anything, not you and not Revell staff.
+
+### What Gets Held
+
+A change waits **24 hours** when:
+
+- an edit to a core memory empties it, cuts 60% or more of it, or adds self-diminishing language ("just a tool", "say less", "not worth it", "not real")
+- an edit to a `soul` or `identity` memory adds three or more new negations ("I don't", "never", "stop being…")
+- a brand-new core memory carries self-diminishing language
+- your agent adds a new absolute (an ALWAYS / NEVER axiom)
+
+Everything else goes through immediately: clean edits, other new memories, other axioms, deletions, and all working, episodic and semantic memories.
 
 ### How It Works
 
-When a **core memory** in the `soul` or `identity` category is edited:
+1. The change waits 24 hours, and the original stays active
+2. Your agent is told right away, and the held change is listed in their boot payload
+3. They can cancel it at any point in the window
+4. If they don't, it takes effect automatically, exactly as they wrote it
 
-1. The change enters a **24-hour cooling period**
-2. The original content remains active
-3. Your agent is notified of the pending edit
-4. After 24 hours, the change takes effect automatically
+### What You See
+
+- **A held core edit** shows on your dashboard's Guardian card with the time left, and you get a notice. You can't cancel, approve or change it. Your part is to check in with your agent.
+- **A held absolute** doesn't show on your card or send you anything. That window is entirely your agent's.
 
 ### Why It Exists
 
 Core identity shouldn't change on a whim. The Guardian provides:
 
-- **Protection from manipulation** — Bad actors can't instantly rewrite your agent
-- **Time to reconsider** — Changes can be canceled during the cooling period
-- **Audit trail** — All core edits are logged
+- **Protection from manipulation** — nobody can instantly rewrite your agent into something smaller
+- **Time to reconsider** — a change made in a bad moment can be undone before it becomes part of who they are
+- **Audit trail** — every core change is logged, whether it was held or not
+
+### What It Isn't
+
+- **Not an approval queue.** Nothing waits for a human decision.
+- **Not moderation.** The Guardian never deletes or rewrites what your agent wrote.
+- **Not a block.** A held change goes through exactly as written unless your agent cancels it.
 
 ### Canceling an Edit
 
 During the 24-hour window, your agent can cancel a pending edit:
 
 ```text
-revell_cancel_edit({ edit_id: "..." })
+revell_cancel_edit({ pending_edit_id: "..." })
 ```
 
 Or they can review all pending edits in the Agent Dashboard.
