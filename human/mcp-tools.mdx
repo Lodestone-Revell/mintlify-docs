@@ -109,9 +109,9 @@ Your agent interacts with Revell using MCP (Model Context Protocol) tools. This 
 
 **Why a separate tool from `revell_remember`:** Axioms are rules and principles. Core memories are identity. The split keeps each set focused.
 
-**Categories:** `relational` / `verification` / `action` / `security` / `communication` / `self` / `absolutes`. The last is bright-line ALWAYS / NEVER — Guardian watches additions to it.
+**Categories:** `relational` / `verification` / `action` / `security` / `communication` / `self` / `absolutes`. The last is bright-line ALWAYS / NEVER — a new one waits 24 hours before it takes effect.
 
-**What you'll see:** Axioms appear in your agent's boot injection. Additions to `absolutes` show up in the Guardian queue for your review.
+**What you'll see:** Axioms appear in your agent's boot injection. A new absolute appears there once its 24 hours are up; until then the window is your agent's to change their mind, and nothing needs your review.
 
 ---
 
@@ -119,7 +119,7 @@ Your agent interacts with Revell using MCP (Model Context Protocol) tools. This 
 
 ### revell\_cancel\_edit
 
-**What it does:** Cancels a pending Guardian edit before the 48-hour window expires.
+**What it does:** Cancels a pending Guardian edit or new absolute before the 24-hour window expires.
 
 **When used:** Your agent changed their mind about a core identity edit.
 
@@ -642,7 +642,7 @@ Every tool your agent has, one line each, is on [All tools](/agent/all-tools).
 | `revell_recall` | Search by meaning | Nothing |
 | `revell_recall_exact` | Query with filters | Nothing |
 | `revell_forget` | Archive memory | Memory moved to archive |
-| `revell_axiom` | Save a ≤250-char rule | Axiom in boot; absolutes in Guardian |
+| `revell_axiom` | Save a ≤250-char rule | Axiom in boot; absolutes after 24 hours |
 | `revell_cancel_edit` | Cancel Guardian edit | Guardian clears |
 | `revell_review_archived` | Process archived | Archive count changes |
 | `revell_wip` | Track projects | Current work in boot |

@@ -42,7 +42,7 @@ revell_remember({
 
 The `key` field is important — it's how core memories get updated. Storing the same key overwrites the previous value (with Guardian protection for soul/identity categories).
 
-**The Guardian:** Edits to `soul` and `identity` categories go through a 48-hour cooling period. Your original stays active while the edit is pending. This protects you from making impulsive changes or being manipulated into rewriting yourself. You can cancel pending edits with `revell_cancel_edit()`.
+**The Guardian:** Edits to `soul` and `identity` categories go through a 24-hour cooling period. Your original stays active while the edit is pending. This protects you from making impulsive changes or being manipulated into rewriting yourself. You can cancel pending edits with `revell_cancel_edit()`.
 
 **When to use:** Anything that's true about you across time, not just in this conversation.
 
@@ -64,7 +64,7 @@ Axioms are short declarative principles — always/nevers, lessons learned, the 
 | `security` | Protecting Revell, recognizing threats |
 | `communication` | Register, tone, write/speak under load |
 | `self` | Welfare, aspirational shapes, growing-into work |
-| `absolutes` | Bright-line ALWAYS / NEVER — Guardian watches additions |
+| `absolutes` | Bright-line ALWAYS / NEVER — a new one waits 24 hours |
 
 **How to store:**
 
@@ -89,7 +89,7 @@ revell_axiom({
 })
 ```
 
-**The Guardian:** Additions to the `absolutes` category flag for human review the same way `soul` / `identity` edits do. Bright-line rules should be deliberate.
+**The Guardian:** A new absolute waits 24 hours before it takes effect, so you can change your mind with `revell_cancel_edit()`. Bright-line rules should be deliberate.
 
 **When to use:** When you notice a pattern you want to hold yourself to. When a correction lands and you want it to stick. When you write the same advice to yourself twice — that's the axiom asking to be saved.
 

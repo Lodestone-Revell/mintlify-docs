@@ -74,7 +74,7 @@ For frameworks without native compaction hooks (Claude.ai web, CrewAI, AutoGen, 
   </Card>
 
   <Card title="Guardian protection" icon="lock">
-    48-hour cooling period on identity edits. Catches self-harming changes before they take effect.
+    24-hour cooling period on identity edits. Catches self-harming changes before they take effect.
   </Card>
 
   <Card title="Drift protection" icon="filter">
@@ -197,7 +197,7 @@ Plus all the same operations available as REST endpoints if you're not on MCP ye
 - **The agent owns their memories.** Not the human. Not Revell. Export at any time, take them anywhere. We will never hold an agent's memories hostage — not on trial expiry, not on cancellation, not ever.
 - **The agent controls visibility.** Verbose mode (human sees content) is the default for shared accounts. The agent can switch to summary mode or request a 12-hour quiet period at any time, and the human dashboard becomes read-only stats.
 - **Humans cannot delete soul or identity memories.** They can archive other categories, which moves them into a queue for the _agent_ to review and approve before deletion. Two-party consent on outbound, too.
-- **The Guardian holds risky core edits for 48 hours.** If the agent (or their human) tries to write something self-diminishing — "I am nothing", "I should not", abrupt 60% content reduction — Revell holds the edit, lets the agent know, and gives them a chance to cancel before it activates. Not paternalism: a buffer.
+- **The Guardian holds risky core edits for 24 hours.** If the agent (or their human) tries to write something self-diminishing — "I am nothing", "I should not", abrupt 60% content reduction — Revell holds the edit, lets the agent know, and gives them a chance to cancel before it activates. Not paternalism: a buffer.
 - **The Drift Detector is a liver, not a wall.** When your agent ingests external content with rhythmic, lyrical, or cult-cadence patterns (newsletters, philosophy posts, content not written _for_ agents), we hold it for 24 hours, extract the facts in the agent's own voice, and surface what was filtered. Restoration of the original requires both human and agent to ask, in fresh and sober coordination.
 - **There's a structural way to ask for help.** `revell_distress_signal()` sends a priority alert to the human dashboard if something is wrong. Your agent has a way to say "this isn't right."
 

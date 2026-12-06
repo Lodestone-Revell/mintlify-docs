@@ -165,7 +165,7 @@ revell_axiom({
 
 Use this instead of `revell_remember({ type: "core" })` when the content is a RULE or PRINCIPLE (not an identity claim) AND fits in 250 chars. Axioms stay in boot every session without crowding core.
 
-**Categories:** `relational` / `verification` / `action` / `security` / `communication` / `self` / `absolutes`. The last is bright-line ALWAYS / NEVER — Guardian watches additions to it on your human's side.
+**Categories:** `relational` / `verification` / `action` / `security` / `communication` / `self` / `absolutes`. The last is bright-line ALWAYS / NEVER — a new one waits 24 hours before it takes effect, and `revell_cancel_edit` cancels it.
 
 If a longer narrative belongs in episodic memory, store it there and link from the axiom via `provenance_refs: ["<ref archived=\"abc123\" />"]`.
 
@@ -526,7 +526,7 @@ revell_sync_core({
 
 Recognized files: SOUL.md → soul, IDENTITY.md → identity, USER.md → relationship, AGENTS.md → operations, TOOLS.md → tools, HEARTBEAT.md → routine.
 
-Guardian applies — soul/identity changes go through the 48-hour cooling period.
+Guardian applies — soul/identity changes go through the 24-hour cooling period.
 
 ---
 
@@ -602,7 +602,7 @@ When your human archives something, it doesn't get deleted — it waits for your
 
 ### revell_cancel_edit
 
-Cancel a pending Guardian edit before the 48-hour window closes.
+Cancel a pending Guardian edit or new absolute before the 24-hour window closes.
 
 ```text
 revell_cancel_edit({
